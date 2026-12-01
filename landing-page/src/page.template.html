@@ -1,0 +1,416 @@
+<div class="dlp" id="dlp">
+<style>
+  .dlp{--red:#E0262D;--red2:#B3121A;--ink:#111114;--text:#2B2B31;--muted:#5E5E68;--line:#E7E7EC;--soft:#F3F3F5;--pink:#FDEDEE;--green:#18B26B;--wa:#1FAF52;--gold:#FFC83D;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .dlp *{box-sizing:border-box}
+  .dlp h1,.dlp h2,.dlp h3{font-family:Poppins,"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.18;margin:0 0 .45em;letter-spacing:-.01em}
+  .dlp h1{font-size:clamp(28px,5.4vw,50px);font-weight:800}
+  .dlp h2{font-size:clamp(25px,4.2vw,38px);font-weight:800}
+  .dlp h3{font-size:19px;font-weight:700}
+  .dlp p{margin:0 0 1em}
+  .dlp .wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+  .dlp .narrow{max-width:760px;margin-left:auto;margin-right:auto}
+  .dlp section{padding:72px 0}
+  .dlp .center{text-align:center}
+  .dlp .rule{width:76px;height:4px;background:var(--red);border-radius:2px;margin:14px auto 30px}
+  .dlp .hl{color:var(--red)}
+  .dlp .yel{color:var(--gold)}
+
+  /* ---------- HERO (dark, starry) ---------- */
+  .dlp .hero{position:relative;color:#fff;padding:52px 0 60px;background:
+     radial-gradient(900px 380px at 50% -60px,rgba(140,40,190,.55),transparent 70%),
+     radial-gradient(1.4px 1.4px at 12% 22%,rgba(255,255,255,.7),transparent),
+     radial-gradient(1.2px 1.2px at 78% 14%,rgba(255,255,255,.6),transparent),
+     radial-gradient(1.6px 1.6px at 33% 68%,rgba(255,255,255,.5),transparent),
+     radial-gradient(1.2px 1.2px at 88% 58%,rgba(255,255,255,.6),transparent),
+     radial-gradient(1.4px 1.4px at 58% 86%,rgba(255,255,255,.45),transparent),
+     radial-gradient(1px 1px at 6% 82%,rgba(255,255,255,.6),transparent),
+     radial-gradient(1px 1px at 46% 30%,rgba(255,255,255,.5),transparent),
+     #0B0A12}
+  .dlp .hero h1{color:#fff}
+  .dlp .pre{font-size:clamp(17px,2.4vw,22px);margin-bottom:10px;opacity:.95}
+  .dlp .hero .sub{font-size:clamp(16px,2vw,19px);max-width:900px;margin:0 auto 34px;color:#E9E6F2}
+  .dlp .hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;text-align:left}
+  .dlp .hero-media{background:#000;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px -20px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.08)}
+  .dlp .hero-media img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;object-position:top}
+  .dlp .facts{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;margin-bottom:26px}
+  .dlp .fact{display:flex;gap:12px;align-items:flex-start;font-weight:700;font-size:17.5px;line-height:1.3}
+  .dlp .fact i{font-style:normal;color:var(--red);font-size:22px;line-height:1}
+  .dlp .fact small{display:block;font-weight:400;color:#C9C4D6;font-size:14px;margin-top:3px}
+
+  /* ---------- price line ---------- */
+  .dlp .priceline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .dlp .now{font-size:40px;font-weight:800;font-family:Poppins,Arial,sans-serif;letter-spacing:-.02em}
+  .dlp .old{font-size:22px;opacity:.75;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
+  .dlp .badge{background:var(--gold);color:#3A2600;font-weight:800;font-size:13px;border-radius:6px;padding:4px 9px;text-transform:uppercase;letter-spacing:.04em}
+
+  /* ---------- CTA buttons ---------- */
+  .dlp .cta{display:block;text-align:center;text-decoration:none;color:#fff !important;background:linear-gradient(180deg,#EE3B41,var(--red2));border-radius:12px;padding:18px 20px 15px;box-shadow:0 14px 34px -10px rgba(224,38,45,.75);transition:transform .15s,box-shadow .15s;border:0;cursor:pointer;width:100%}
+  .dlp .cta:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(224,38,45,.9)}
+  .dlp .cta b{display:block;font-family:Poppins,Arial,sans-serif;font-size:clamp(17px,2.3vw,21px);font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+  .dlp .cta span{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.9;margin-top:4px}
+  .dlp .cta-wrap{max-width:540px;margin:36px auto 0}
+  .dlp .cta-note{text-align:center;font-size:13.5px;color:var(--muted);margin-top:10px}
+  .dlp .hero .cta-note{color:#C9C4D6}
+  .dlp .pulse{animation:dlpPulse 2.2s infinite}
+  @keyframes dlpPulse{0%,100%{box-shadow:0 14px 34px -10px rgba(224,38,45,.75)}50%{box-shadow:0 14px 48px -4px rgba(224,38,45,1)}}
+
+  /* ---------- timer ---------- */
+  .dlp .tlabel{text-align:center;font-family:Poppins,Arial,sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:18px;margin:30px 0 12px}
+  .dlp .timer{display:flex;justify-content:center;gap:12px}
+  .dlp .timer div{width:80px;background:#2A2A30;color:#fff;border-radius:6px;padding:10px 0 8px;text-align:center}
+  .dlp .timer b{display:block;font-family:Poppins,Arial,sans-serif;font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+  .dlp .timer span{font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+  .dlp .timer.urgent b{color:#FF6B70}
+  .dlp .light .timer div{background:var(--ink)}
+  .dlp .light .tlabel{color:var(--ink)}
+
+  /* ---------- proof ---------- */
+  .dlp .proof{background:var(--soft)}
+  .dlp .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:40px}
+  .dlp .stat{background:#fff;border-radius:14px;padding:22px;border:1px solid var(--line);text-align:center}
+  .dlp .stat b{display:block;font-family:Poppins,Arial,sans-serif;font-size:36px;font-weight:800;color:var(--red);line-height:1.1;margin-bottom:6px}
+  .dlp .stat span{color:var(--muted);font-size:15.5px}
+  .dlp .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
+  .dlp .shots figure{margin:0}
+  .dlp .shots img{width:100%;display:block;border-radius:8px;box-shadow:0 12px 30px -16px rgba(0,0,0,.45)}
+  .dlp .shots figcaption{text-align:center;margin-top:14px;font-size:16.5px;color:var(--ink)}
+  .dlp .fine{text-align:center;font-size:13px;color:var(--muted);max-width:640px;margin:30px auto 0}
+
+  /* ---------- for you if (pink) ---------- */
+  .dlp .pinkbg{background:var(--pink)}
+  .dlp .card-list{background:#fff;border-radius:22px;padding:14px 32px;max-width:760px;margin:0 auto;box-shadow:0 20px 50px -30px rgba(224,38,45,.35)}
+  .dlp .card-list li,.dlp .ticks li{list-style:none;position:relative;padding:18px 0 18px 40px;border-top:1px solid var(--line)}
+  .dlp .card-list li:first-child,.dlp .ticks li:first-child{border-top:0}
+  .dlp .card-list ul,.dlp .ticks ul{margin:0;padding:0}
+  .dlp .card-list li:before,.dlp .ticks li:before{content:"✓";position:absolute;left:0;top:18px;width:24px;height:24px;border-radius:50%;border:2px solid var(--green);color:var(--green);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .dlp .ticks li:before{border-color:var(--red);color:var(--red)}
+  .dlp li strong{color:var(--ink)}
+
+  /* ---------- value stack ---------- */
+  .dlp .stack{max-width:780px;margin:0 auto;border:2px dashed #F3B5B8;border-radius:22px;padding:10px 30px 30px;background:#fff}
+  .dlp .stack.ticks li{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-right:0}
+  .dlp .stack .val{white-space:nowrap;font-weight:700;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red)}
+  .dlp .stack .tag-new{display:inline-block;background:var(--gold);color:#3A2600;font-size:11px;font-weight:800;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:2px;text-transform:uppercase}
+  .dlp .total{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:6px;padding-top:18px}
+  .dlp .total .tv{font-size:18px}
+  .dlp .total .tv s{text-decoration-color:var(--red);text-decoration-thickness:2px;font-weight:700}
+  .dlp .total .tp{font-family:Poppins,Arial,sans-serif;font-size:34px;font-weight:800;color:var(--red)}
+
+  /* ---------- steps ---------- */
+  .dlp .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .dlp .step{background:var(--soft);border-radius:16px;padding:26px}
+  .dlp .step .n{width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:Poppins,Arial,sans-serif;margin-bottom:14px}
+  .dlp .step p{margin:0;color:var(--muted)}
+
+  /* ---------- about ---------- */
+  .dlp .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+  .dlp .about-card{background:var(--soft);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .dlp .about-photo{aspect-ratio:4/4.3;background:linear-gradient(135deg,#1B1A24,#3A1846);display:flex;align-items:center;justify-content:center;color:#fff;font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:64px}
+  .dlp .about-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .dlp .about-stats{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:18px 10px}
+  .dlp .about-stats b{display:block;color:var(--red);font-family:Poppins,Arial,sans-serif;font-size:24px}
+  .dlp .about-stats span{font-size:13.5px;color:var(--ink)}
+
+  /* ---------- faq ---------- */
+  .dlp details{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 20px;background:#fff}
+  .dlp summary{cursor:pointer;font-weight:700;color:var(--ink);padding:18px 30px 18px 0;list-style:none;position:relative}
+  .dlp summary::-webkit-details-marker{display:none}
+  .dlp summary:after{content:"+";position:absolute;right:0;top:13px;font-size:26px;color:var(--red)}
+  .dlp details[open] summary:after{content:"–"}
+  .dlp details p{color:var(--muted);margin:0 0 18px}
+
+  /* ---------- closing dark card ---------- */
+  .dlp .closer{background:#252529;color:#E8E8EC;border-radius:24px;padding:56px 24px;text-align:center;max-width:1180px;margin:0 auto}
+  .dlp .closer h2{color:#fff}
+  .dlp .closer .cta-note{color:#B5B5BE}
+  .dlp .alt-link{display:inline-block;margin-top:22px;color:#fff !important;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+  /* ---------- footer & sticky ---------- */
+  .dlp footer{background:#252529;color:#9A9AA5;text-align:center;font-size:12px;padding:26px 18px 110px;margin-top:60px}
+  .dlp footer p{margin:0 auto 8px;max-width:1000px}
+  .dlp footer .c{color:#fff;font-size:13.5px}
+  .dlp .sticky{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#0B0A12;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;border-top:2px solid var(--red)}
+  .dlp .sticky .sp{font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:19px;line-height:1.1;white-space:nowrap}
+  .dlp .sticky .st{font-size:12.5px;color:#FF8A8E;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dlp .sticky .cta{padding:13px 10px 11px}
+  .dlp .sticky .cta b{font-size:15.5px}
+
+  @media (max-width:860px){
+    .dlp section{padding:52px 0}
+    .dlp .hero{padding:36px 0 46px}
+    .dlp .hero-grid,.dlp .stats,.dlp .shots,.dlp .steps,.dlp .about{grid-template-columns:1fr}
+    .dlp .hero-grid{gap:28px}
+    .dlp .hero-media{order:2}
+    .dlp .hero-media img{max-height:300px}
+    .dlp .stack.ticks li{flex-direction:column;gap:4px}
+    .dlp .card-list{padding:6px 20px}
+    .dlp .stack{padding:6px 18px 24px}
+    .dlp .timer div{width:72px}
+    .dlp .sticky{display:flex}
+    .dlp .closer{border-radius:0;padding:44px 18px}
+  }
+  .dlp.expired .live{display:none !important}
+  .dlp:not(.expired) .gone{display:none !important}
+</style>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap center">
+    <div class="pre">If You're About To Spend Money On Facebook, Instagram Or TikTok Ads…</div>
+    <h1>Let Me Set Up Your Ads The Right Way, The Same Approach Behind <span class="yel">₦12M+ In Sales</span> From Less Than ₦1M Ad Spend</h1>
+    <p class="sub">Three researched audiences, your campaign set up on Meta or TikTok, and a sharper offer, all done for you, so your ad money reaches people who actually buy.</p>
+
+    <div class="hero-grid">
+      <div class="hero-media">
+        <img src="__IMG0__" alt="Business analytics dashboard showing total sales of ₦12,632,004.39 from September 1 to September 21 and 376 percent growth from the previous month">
+      </div>
+      <div>
+        <div class="facts">
+          <div class="fact"><i>◎</i><div>3 Researched Audiences<small>Built around your real buyers</small></div></div>
+          <div class="fact"><i>▶</i><div>Meta OR TikTok<small>Campaign fully set up for you</small></div></div>
+          <div class="fact"><i>★</i><div>Offer Refinement<small>So strangers want to buy</small></div></div>
+          <div class="fact"><i>✆</i><div>WhatsApp Support<small>Talk to me directly</small></div></div>
+        </div>
+        <div class="priceline">
+          <span class="now" data-price>₦30,000</span>
+          <span class="old live">₦50,000</span>
+          <span class="badge live">Save ₦20,000</span>
+        </div>
+        <a class="cta pulse" data-wa="main" href="#" target="_blank" rel="noopener">
+          <b class="live">Yes! Grab My ₦30,000 Setup Now</b><b class="gone">Book My Ad Setup</b>
+          <span>Opens WhatsApp · Limited slots</span>
+        </a>
+        <div class="cta-note">Chat with me on WhatsApp before you pay. Ad budget is separate.</div>
+      </div>
+    </div>
+
+    <div class="live">
+      <div class="tlabel">This ₦30,000 Price Expires In</div>
+      <div class="timer" data-timer>
+        <div><b data-m>15</b><span>Minutes</span></div>
+        <div><b data-s>00</b><span>Seconds</span></div>
+      </div>
+    </div>
+    <div class="gone tlabel" style="color:#FF8A8E">Your ₦30,000 window has closed. The price is now ₦50,000.</div>
+  </div>
+</section>
+
+<!-- ================= PROOF ================= -->
+<section class="proof">
+  <div class="wrap">
+    <h2 class="center">See What Properly Run Ads Have Done For <span class="hl">Real Nigerian Businesses</span></h2>
+    <div class="rule"></div>
+    <div class="stats">
+      <div class="stat"><b>₦12M+</b><span>revenue for one business on <strong>less than ₦1M</strong> ad spend</span></div>
+      <div class="stat"><b>37 Sales</b><span>and ₦560K+ for a current client, <strong>before scaling even started</strong></span></div>
+      <div class="stat"><b>₦577K+</b><span>revenue for a student who spent <strong>less than ₦50K</strong> on ads</span></div>
+    </div>
+    <div class="shots">
+      <figure><img src="__IMG0__" alt="Business analytics dashboard showing ₦12,632,004.39 in total sales from September 1 to 21, up 376 percent" loading="lazy"><figcaption><strong>₦12.6 Million</strong> in recorded sales in just 21 days, up 376% on the month before.</figcaption></figure>
+      <figure><img src="__IMG1__" alt="Didi Digital digital product dashboard showing 201.24 US dollars in all-time revenue and 11 customers" loading="lazy"><figcaption><strong>Digital product sales:</strong> $201 from 11 customers.</figcaption></figure>
+      <figure><img src="__IMG2__" alt="Affiliate dashboard showing 8,041 US dollars of progress toward a 10,000 dollar milestone" loading="lazy"><figcaption><strong>$8,041</strong> toward the $10,000 affiliate milestone.</figcaption></figure>
+    </div>
+    <p class="fine">Results come from different businesses and depend on the offer, creatives, budget and sales process. They show what's possible, not a guarantee.</p>
+  </div>
+</section>
+
+<!-- ================= FOR YOU IF ================= -->
+<section class="pinkbg">
+  <div class="wrap">
+    <h2 class="center">This Is For You If You're Tired Of <span class="hl">Wasting Money</span> On Ads</h2>
+    <div class="rule"></div>
+    <div class="card-list">
+      <ul>
+        <li><strong>You boosted posts and got "likes", not sales:</strong> People reacted and commented, but your bank alert stayed quiet.</li>
+        <li><strong>You're guessing your targeting:</strong> You picked interests because they "sounded right" and hoped the right people would see your ad.</li>
+        <li><strong>Ads Manager confuses you:</strong> Every time you open it, you second-guess the objective, the budget and every setting.</li>
+        <li><strong>You're not sure your offer is strong enough:</strong> You have a good product or service, but you don't know how to present it so strangers want to buy.</li>
+        <li><strong>You're done with tutorials that don't fit your business:</strong> You want someone to look at <em>your</em> business and set it up properly.</li>
+      </ul>
+    </div>
+    <div class="cta-wrap">
+      <a class="cta pulse" data-wa="main" href="#" target="_blank" rel="noopener"><b class="live">Yes, Set Up My Ads For ₦30,000</b><b class="gone">Book My Ad Setup</b><span>Limited slots available</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VALUE STACK ================= -->
+<section>
+  <div class="wrap">
+    <h2 class="center">Here's <span class="hl">Everything</span> You Get Today</h2>
+    <div class="rule"></div>
+    <div class="stack ticks">
+      <ul>
+        <li><div><strong>Three Researched Audience Setups:</strong> I study your business, offer and buyers, then build three different audiences to test.</div><span class="val">₦15,000</span></li>
+        <li><div><strong>Full Campaign Setup On Meta OR TikTok:</strong> Objective, budget, placements and settings, all done for you.</div><span class="val">₦35,000</span></li>
+        <li><div><strong>Offer Refinement:</strong> We sharpen how you present what you sell so it's harder to scroll past.</div><span class="val">₦10,000</span></li>
+        <li><div><strong>Bonus: How To Create Ads That Sell</strong> (video): keep feeding your campaign good creatives after launch.</div><span class="val">₦5,000</span></li>
+        <li><div><strong>Bonus: Your First Ad Copy, Written By Me</strong><span class="tag-new">New</span><br>The words for your first ad, written to match your audience and offer.</div><span class="val">₦10,000</span></li>
+        <li><div><strong>Bonus: 7-Day Launch Check-In On WhatsApp</strong><span class="tag-new">New</span><br>I check on your campaign in its first week and tell you what to adjust.</div><span class="val">₦15,000</span></li>
+      </ul>
+      <div class="total">
+        <div class="tv">Total value: <s>₦90,000</s></div>
+        <div class="tp"><span class="live">Today: </span><span data-price>₦30,000</span></div>
+      </div>
+    </div>
+    <div class="cta-wrap light">
+      <div class="live">
+        <div class="tlabel">Price Goes Back To ₦50,000 In</div>
+        <div class="timer" data-timer>
+          <div><b data-m>15</b><span>Minutes</span></div>
+          <div><b data-s>00</b><span>Seconds</span></div>
+        </div>
+        <div style="height:22px"></div>
+      </div>
+      <a class="cta pulse" data-wa="main" href="#" target="_blank" rel="noopener"><b class="live">Grab Everything For ₦30,000</b><b class="gone">Book My Ad Setup</b><span>Opens WhatsApp</span></a>
+      <div class="cta-note">One-time fee. Your ad budget is separate. Setup, not ongoing management.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2 class="center">How It Works</h2>
+    <div class="rule"></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Tap The Button</h3><p>You're taken to my WhatsApp. Tell me about your business and ask anything before you pay.</p></div>
+      <div class="step"><div class="n">2</div><h3>Share Your Details</h3><p>Your offer, your customers and access to your ad account. I'll guide you through it.</p></div>
+      <div class="step"><div class="n">3</div><h3>I Set It Up</h3><p>Audiences researched, offer sharpened, ad copy written, campaign ready. You fund your budget and launch.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="proof">
+  <div class="wrap">
+    <h2 class="center">Hey There, I'm <span class="hl">Didi</span>.</h2>
+    <div class="rule"></div>
+    <div class="about">
+      <div class="about-card">
+        <div class="about-photo"><!-- REPLACE WITH YOUR PHOTO: <img src="YOUR-PHOTO-URL" alt="Didi"> -->D</div>
+        <div class="about-stats">
+          <div><b>₦12M+</b><span>Sales from one campaign</span></div>
+          <div><b>Meta + TikTok</b><span>Ads specialist</span></div>
+        </div>
+      </div>
+      <div>
+        <p>I'm a media buyer and creative strategist. I help e-commerce brands, service businesses, coaches and digital product sellers turn ad spend into sales on Meta and TikTok.</p>
+        <p>Here's what I've learned: most ads don't fail because of one button. They fail because the <strong>audience</strong>, the <strong>offer</strong> and the <strong>campaign setup</strong> aren't working together.</p>
+        <p>That's exactly what this setup fixes. Instead of guessing, you start with researched audiences, a sharper offer and a campaign built properly from day one.</p>
+        <p><strong>If you're going to spend money on ads anyway, let's make sure it's spent right.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section>
+  <div class="wrap narrow">
+    <h2 class="center">Questions You Might Have</h2>
+    <div class="rule"></div>
+    <details><summary>Can I choose between Meta and TikTok?</summary><p>Yes. The setup covers one platform: Meta (Facebook &amp; Instagram) or TikTok. Not sure which suits your business? Ask me on WhatsApp.</p></details>
+    <details><summary>Does ₦30,000 include my ad budget?</summary><p>No. The fee covers the research, setup, offer work, ad copy and bonuses. You fund your ad account separately.</p></details>
+    <details><summary>Will you manage my ads after setup?</summary><p>This service is the setup plus a 7-day launch check-in. If you want me to manage and scale your ads after that, message me for my management packages.</p></details>
+    <details><summary>Do you guarantee sales?</summary><p>No one honest can. Results depend on your offer, creatives, budget, market and how you handle enquiries. What I promise is a properly researched, properly built starting point.</p></details>
+    <details><summary>What happens when the timer runs out?</summary><p>Your ₦30,000 price ends and the setup goes back to ₦50,000. Message me before the timer hits zero to lock in ₦30,000.</p></details>
+  </div>
+</section>
+
+<!-- ================= CLOSER ================= -->
+<section style="padding-top:0;padding-bottom:0">
+  <div class="closer">
+    <h2>Limited Setup Slots Each Week</h2>
+    <p class="narrow">I set up every campaign myself, so I only take a few businesses at a time. Stop guessing with your ad money while your competitors run ads properly.</p>
+    <p>Message me now and lock in your ₦30,000 setup.</p>
+    <div class="cta-wrap" style="margin-top:26px">
+      <a class="cta pulse" data-wa="main" href="#" target="_blank" rel="noopener"><b class="live">Claim My ₦30,000 Setup Now</b><b class="gone">Book My Ad Setup</b><span>Limited slots available</span></a>
+    </div>
+    <div class="live">
+      <div class="tlabel" style="color:#fff">Offer Ends In</div>
+      <div class="timer" data-timer>
+        <div><b data-m>15</b><span>Minutes</span></div>
+        <div><b data-s>00</b><span>Seconds</span></div>
+      </div>
+    </div>
+    <a class="alt-link" data-wa="packages" href="#" target="_blank" rel="noopener">Want me to run your ads for you? Ask about my other packages →</a>
+  </div>
+</section>
+
+<footer>
+  <p class="c">© Didi in Digital · Strategy. Creative. Growth.</p>
+  <p>This site is not a part of the Facebook website or Meta Platforms, Inc. FACEBOOK is a trademark of Meta Platforms, Inc. This site is not a part of TikTok or ByteDance Ltd. All product names, logos and brands are the property of their respective owners and are used for identification purposes only.</p>
+</footer>
+
+<div class="sticky">
+  <div>
+    <div class="sp" data-price>₦30,000</div>
+    <div class="st live" data-short>15:00 left</div>
+    <div class="st gone">Price now ₦50,000</div>
+  </div>
+  <a class="cta" data-wa="main" href="#" target="_blank" rel="noopener"><b class="live">Grab It Now</b><b class="gone">Book Now</b></a>
+</div>
+
+<script>
+(function(){
+  /* ===================== SETTINGS (edit these) ===================== */
+  var WHATSAPP_NUMBER = "2347072798299";   // 0707 279 8299 in international format
+  var OFFER_MINUTES   = 15;                // each visitor's ₦30,000 window
+  var OFFER_PRICE     = "₦30,000";
+  var FULL_PRICE      = "₦50,000";
+  /* ================================================================= */
+
+  var root = document.getElementById("dlp");
+  var KEY = "didi_ad_setup_offer_end";
+  var end = null;
+  try { end = parseInt(localStorage.getItem(KEY), 10) || null; } catch (e) {}
+  if (!end) {
+    end = Date.now() + OFFER_MINUTES * 60000;
+    try { localStorage.setItem(KEY, String(end)); } catch (e) {}
+  }
+  function expired(){ return Date.now() >= end; }
+
+  function msg(kind){
+    if (kind === "packages") return "Hi Didi, I came from your website. I'd like to know about your other packages (ad management / more than setup).";
+    return expired()
+      ? "Hi Didi, I came from your website. I'd like to book the ad setup (" + FULL_PRICE + ")."
+      : "Hi Didi, I came from your website. I want to grab the " + OFFER_PRICE + " ad setup offer before my timer runs out.";
+  }
+  function setLinks(){
+    root.querySelectorAll("[data-wa]").forEach(function(a){
+      a.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg(a.getAttribute("data-wa")));
+    });
+  }
+  root.addEventListener("click", function(e){
+    var a = e.target.closest("[data-wa]");
+    if (!a) return;
+    a.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg(a.getAttribute("data-wa")));
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "Contact", {content_name: a.getAttribute("data-wa") === "packages" ? "Other packages" : "Ad setup offer"});
+    }
+  });
+
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var left = end - Date.now();
+    if (left <= 0) {
+      root.classList.add("expired");
+      root.querySelectorAll("[data-price]").forEach(function(el){ el.textContent = FULL_PRICE; });
+      setLinks();
+      return false;
+    }
+    var s = Math.ceil(left / 1000), m = Math.floor(s / 60), sec = s % 60;
+    root.querySelectorAll("[data-timer]").forEach(function(t){
+      t.querySelector("[data-m]").textContent = pad(m);
+      t.querySelector("[data-s]").textContent = pad(sec);
+      t.classList.toggle("urgent", m < 3);
+    });
+    root.querySelectorAll("[data-short]").forEach(function(el){ el.textContent = pad(m) + ":" + pad(sec) + " left"; });
+    return true;
+  }
+  setLinks();
+  if (tick()) { var iv = setInterval(function(){ if (!tick()) clearInterval(iv); }, 1000); }
+})();
+</script>
+</div>
