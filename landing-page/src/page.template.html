@@ -1,6 +1,6 @@
 <div class="dlp" id="dlp">
 <style>
-  .dlp{--red:#E0262D;--red2:#B3121A;--ink:#111114;--text:#2B2B31;--muted:#5E5E68;--line:#E7E7EC;--soft:#F3F3F5;--pink:#FDEDEE;--green:#18B26B;--wa:#1FAF52;--gold:#FFC83D;
+  .dlp{--red:#6C3CE9;--red2:#5227C9;--ink:#111114;--text:#2B2B31;--muted:#5E5E68;--line:#E7E7EC;--soft:#F3F3F5;--pink:#F2EDFF;--green:#18B26B;--wa:#1FAF52;--gold:#FFC94D;
     font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   .dlp *{box-sizing:border-box}
   .dlp h1,.dlp h2,.dlp h3{font-family:Poppins,"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.18;margin:0 0 .45em;letter-spacing:-.01em}
@@ -16,17 +16,8 @@
   .dlp .hl{color:var(--red)}
   .dlp .yel{color:var(--gold)}
 
-  /* ---------- HERO (dark, starry) ---------- */
-  .dlp .hero{position:relative;color:#fff;padding:52px 0 60px;background:
-     radial-gradient(900px 380px at 50% -60px,rgba(140,40,190,.55),transparent 70%),
-     radial-gradient(1.4px 1.4px at 12% 22%,rgba(255,255,255,.7),transparent),
-     radial-gradient(1.2px 1.2px at 78% 14%,rgba(255,255,255,.6),transparent),
-     radial-gradient(1.6px 1.6px at 33% 68%,rgba(255,255,255,.5),transparent),
-     radial-gradient(1.2px 1.2px at 88% 58%,rgba(255,255,255,.6),transparent),
-     radial-gradient(1.4px 1.4px at 58% 86%,rgba(255,255,255,.45),transparent),
-     radial-gradient(1px 1px at 6% 82%,rgba(255,255,255,.6),transparent),
-     radial-gradient(1px 1px at 46% 30%,rgba(255,255,255,.5),transparent),
-     #0B0A12}
+  /* ---------- HERO ---------- */
+  .dlp .hero{position:relative;color:#fff;padding:52px 0 60px;background:linear-gradient(135deg,#14112B 0%,#24184F 60%,#2E1C66 100%)}
   .dlp .hero h1{color:#fff}
   .dlp .pre{font-size:clamp(17px,2.4vw,22px);margin-bottom:10px;opacity:.95}
   .dlp .hero .sub{font-size:clamp(16px,2vw,19px);max-width:900px;margin:0 auto 34px;color:#E9E6F2}
@@ -45,23 +36,23 @@
   .dlp .badge{background:var(--gold);color:#3A2600;font-weight:800;font-size:13px;border-radius:6px;padding:4px 9px;text-transform:uppercase;letter-spacing:.04em}
 
   /* ---------- CTA buttons ---------- */
-  .dlp .cta{display:block;text-align:center;text-decoration:none;color:#fff !important;background:linear-gradient(180deg,#EE3B41,var(--red2));border-radius:12px;padding:18px 20px 15px;box-shadow:0 14px 34px -10px rgba(224,38,45,.75);transition:transform .15s,box-shadow .15s;border:0;cursor:pointer;width:100%}
-  .dlp .cta:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(224,38,45,.9)}
+  .dlp .cta{display:block;text-align:center;text-decoration:none;color:#1A1300 !important;background:linear-gradient(180deg,#FFD166,#F2A916);border-radius:12px;padding:18px 20px 15px;box-shadow:0 14px 34px -10px rgba(242,169,22,.75);transition:transform .15s,box-shadow .15s;border:0;cursor:pointer;width:100%}
+  .dlp .cta:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(242,169,22,.9)}
   .dlp .cta b{display:block;font-family:Poppins,Arial,sans-serif;font-size:clamp(17px,2.3vw,21px);font-weight:800;letter-spacing:.02em;text-transform:uppercase}
   .dlp .cta span{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.9;margin-top:4px}
   .dlp .cta-wrap{max-width:540px;margin:36px auto 0}
   .dlp .cta-note{text-align:center;font-size:13.5px;color:var(--muted);margin-top:10px}
   .dlp .hero .cta-note{color:#C9C4D6}
   .dlp .pulse{animation:dlpPulse 2.2s infinite}
-  @keyframes dlpPulse{0%,100%{box-shadow:0 14px 34px -10px rgba(224,38,45,.75)}50%{box-shadow:0 14px 48px -4px rgba(224,38,45,1)}}
+  @keyframes dlpPulse{0%,100%{box-shadow:0 14px 34px -10px rgba(242,169,22,.75)}50%{box-shadow:0 14px 48px -4px rgba(242,169,22,1)}}
 
   /* ---------- timer ---------- */
   .dlp .tlabel{text-align:center;font-family:Poppins,Arial,sans-serif;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:18px;margin:30px 0 12px}
   .dlp .timer{display:flex;justify-content:center;gap:12px}
-  .dlp .timer div{width:80px;background:#2A2A30;color:#fff;border-radius:6px;padding:10px 0 8px;text-align:center}
+  .dlp .timer div{width:80px;background:#2A2452;color:#fff;border-radius:6px;padding:10px 0 8px;text-align:center}
   .dlp .timer b{display:block;font-family:Poppins,Arial,sans-serif;font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
   .dlp .timer span{font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
-  .dlp .timer.urgent b{color:#FF6B70}
+  .dlp .timer.urgent b{color:#FFB547}
   .dlp .light .timer div{background:var(--ink)}
   .dlp .light .tlabel{color:var(--ink)}
 
@@ -79,7 +70,7 @@
 
   /* ---------- for you if (pink) ---------- */
   .dlp .pinkbg{background:var(--pink)}
-  .dlp .card-list{background:#fff;border-radius:22px;padding:14px 32px;max-width:760px;margin:0 auto;box-shadow:0 20px 50px -30px rgba(224,38,45,.35)}
+  .dlp .card-list{background:#fff;border-radius:22px;padding:14px 32px;max-width:760px;margin:0 auto;box-shadow:0 20px 50px -30px rgba(108,60,233,.35)}
   .dlp .card-list li,.dlp .ticks li{list-style:none;position:relative;padding:18px 0 18px 40px;border-top:1px solid var(--line)}
   .dlp .card-list li:first-child,.dlp .ticks li:first-child{border-top:0}
   .dlp .card-list ul,.dlp .ticks ul{margin:0;padding:0}
@@ -88,7 +79,7 @@
   .dlp li strong{color:var(--ink)}
 
   /* ---------- value stack ---------- */
-  .dlp .stack{max-width:780px;margin:0 auto;border:2px dashed #F3B5B8;border-radius:22px;padding:10px 30px 30px;background:#fff}
+  .dlp .stack{max-width:780px;margin:0 auto;border:2px dashed #C9B8F7;border-radius:22px;padding:10px 30px 30px;background:#fff}
   .dlp .stack.ticks li{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-right:0}
   .dlp .stack .val{white-space:nowrap;font-weight:700;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red)}
   .dlp .stack .tag-new{display:inline-block;background:var(--gold);color:#3A2600;font-size:11px;font-weight:800;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:2px;text-transform:uppercase}
@@ -106,7 +97,7 @@
   /* ---------- about ---------- */
   .dlp .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
   .dlp .about-card{background:var(--soft);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-  .dlp .about-photo{aspect-ratio:4/4.3;background:linear-gradient(135deg,#1B1A24,#3A1846);display:flex;align-items:center;justify-content:center;color:#fff;font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:64px}
+  .dlp .about-photo{aspect-ratio:4/4.3;background:linear-gradient(135deg,#1B1A24,#3B2A7A);display:flex;align-items:center;justify-content:center;color:#fff;font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:64px}
   .dlp .about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
   .dlp .about-stats{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:18px 10px}
   .dlp .about-stats b{display:block;color:var(--red);font-family:Poppins,Arial,sans-serif;font-size:24px}
@@ -121,18 +112,18 @@
   .dlp details p{color:var(--muted);margin:0 0 18px}
 
   /* ---------- closing dark card ---------- */
-  .dlp .closer{background:#252529;color:#E8E8EC;border-radius:24px;padding:56px 24px;text-align:center;max-width:1180px;margin:0 auto}
+  .dlp .closer{background:#14112B;color:#E8E8EC;border-radius:24px;padding:56px 24px;text-align:center;max-width:1180px;margin:0 auto}
   .dlp .closer h2{color:#fff}
   .dlp .closer .cta-note{color:#B5B5BE}
   .dlp .alt-link{display:inline-block;margin-top:22px;color:#fff !important;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
   /* ---------- footer & sticky ---------- */
-  .dlp footer{background:#252529;color:#9A9AA5;text-align:center;font-size:12px;padding:26px 18px 110px;margin-top:60px}
+  .dlp footer{background:#14112B;color:#9A9AA5;text-align:center;font-size:12px;padding:26px 18px 110px;margin-top:60px}
   .dlp footer p{margin:0 auto 8px;max-width:1000px}
   .dlp footer .c{color:#fff;font-size:13.5px}
-  .dlp .sticky{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#0B0A12;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;border-top:2px solid var(--red)}
+  .dlp .sticky{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#14112B;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;border-top:2px solid var(--red)}
   .dlp .sticky .sp{font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:19px;line-height:1.1;white-space:nowrap}
-  .dlp .sticky .st{font-size:12.5px;color:#FF8A8E;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dlp .sticky .st{font-size:12.5px;color:#FFC94D;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
   .dlp .sticky .cta{padding:13px 10px 11px}
   .dlp .sticky .cta b{font-size:15.5px}
 
@@ -152,6 +143,8 @@
   }
   .dlp.expired .live{display:none !important}
   .dlp:not(.expired) .gone{display:none !important}
+  .dlp .hero .hl,.dlp .closer .hl,.dlp .hero .fact i{color:var(--gold)}
+  .dlp .hero .old{text-decoration-color:var(--gold)}
 </style>
 
 <!-- ================= HERO ================= -->
@@ -192,7 +185,7 @@
         <div><b data-s>00</b><span>Seconds</span></div>
       </div>
     </div>
-    <div class="gone tlabel" style="color:#FF8A8E">Your ₦30,000 window has closed. The price is now ₦50,000.</div>
+    <div class="gone tlabel" style="color:#FFC94D">Your ₦30,000 window has closed. The price is now ₦50,000.</div>
   </div>
 </section>
 
