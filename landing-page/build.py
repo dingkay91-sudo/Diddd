@@ -5,7 +5,7 @@ python3 build.py  ->  ad-setup-30k.html (preview) + ELEMENTOR-PASTE-THIS.html (p
 import base64, pathlib
 here = pathlib.Path(__file__).parent
 body = (here / "src/page.template.html").read_text(encoding="utf-8")
-for i, name in enumerate(["sales-12m.jpg", "client-570k.jpg", "affiliate.jpg"]):
+for i, name in enumerate(["sales-12m.jpg", "client-570k.jpg", "affiliate.jpg", "didi.jpg"]):
     b64 = base64.b64encode((here / "src/images" / name).read_bytes()).decode()
     body = body.replace(f"__IMG{i}__", "data:image/jpeg;base64," + b64)
 fonts = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
