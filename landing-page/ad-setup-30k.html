@@ -376,14 +376,17 @@
   /* ================================================================= */
 
   var root = document.getElementById("dlp");
-  var KEY = "didi_ad_setup_offer_end";
+  /* Each visit gets a fresh OFFER_MINUTES window. Refreshing the same tab keeps
+     the countdown running; opening the page again later starts a new one. */
+  var KEY = "didi_ad_setup_offer_end_v2";
+  var store = null;
+  try { store = window.sessionStorage; store.setItem("_t", "1"); store.removeItem("_t"); } catch (e) { store = null; }
+  try { if (/[?&]resettimer\b/.test(location.search) && store) store.removeItem(KEY); } catch (e) {}
   var end = null;
-  /* Preview helper: add ?resettimer to the page URL to start a fresh 15 minutes */
-  try { if (/[?&]resettimer\b/.test(location.search)) localStorage.removeItem(KEY); } catch (e) {}
-  try { end = parseInt(localStorage.getItem(KEY), 10) || null; } catch (e) {}
+  try { end = store ? (parseInt(store.getItem(KEY), 10) || null) : null; } catch (e) {}
   if (!end) {
     end = Date.now() + OFFER_MINUTES * 60000;
-    try { localStorage.setItem(KEY, String(end)); } catch (e) {}
+    try { if (store) store.setItem(KEY, String(end)); } catch (e) {}
   }
   function expired(){ return Date.now() >= end; }
 
