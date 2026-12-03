@@ -58,6 +58,15 @@
   .dlp .timer span{font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
   .dlp .timer.urgent b{color:#FFB547}
   .dlp .light .timer div{background:var(--ink)}
+  .dlp .topbar{background:var(--gold);color:#1A1300;text-align:center;font-family:Poppins,Arial,sans-serif;font-weight:700;font-size:15px;padding:9px 12px;line-height:1.35}
+  .dlp .topbar b{display:inline-block;background:#1A1300;color:var(--gold);border-radius:6px;padding:1px 8px;margin:0 4px;font-variant-numeric:tabular-nums;font-weight:800}
+  .dlp .topbar.gone{background:#2A2452;color:#fff}
+  .dlp .hero-timer{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,201,77,.1);border:1.5px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:20px}
+  .dlp .hero-timer .ht-label{font-family:Poppins,Arial,sans-serif;font-weight:800;font-size:15px;line-height:1.3;color:var(--gold);text-transform:uppercase;letter-spacing:.03em}
+  .dlp .hero-timer .timer{gap:8px;flex-shrink:0}
+  .dlp .hero-timer .timer div{width:64px;padding:7px 0 5px}
+  .dlp .hero-timer .timer b{font-size:26px}
+  .dlp .hero-timer .timer span{font-size:10px}
   .dlp .light .tlabel{color:var(--ink)}
 
   /* ---------- proof ---------- */
@@ -152,6 +161,8 @@
 </style>
 
 <!-- ================= HERO ================= -->
+<div class="topbar live">⏳ <span class="tb-txt">₦30,000 price ends in</span> <b data-mmss>15:00</b> <span class="tb-txt">then ₦50,000</span></div>
+<div class="topbar gone">The ₦30,000 offer has ended. The price is now ₦50,000.</div>
 <section class="hero">
   <div class="wrap center">
     <div class="pre">If You're About To Spend Money On Facebook, Instagram Or TikTok Ads…</div>
@@ -169,6 +180,14 @@
           <div class="fact"><i>★</i><div>Offer Refinement<small>So strangers want to buy</small></div></div>
           <div class="fact"><i>✆</i><div>WhatsApp Support<small>Talk to me directly</small></div></div>
         </div>
+        <div class="hero-timer live">
+          <div class="ht-label">⏳ This ₦30,000 price expires in</div>
+          <div class="timer" data-timer>
+            <div><b data-m>15</b><span>Minutes</span></div>
+            <div><b data-s>00</b><span>Seconds</span></div>
+          </div>
+        </div>
+        <div class="hero-timer gone"><div class="ht-label">Your ₦30,000 window has closed. The price is now ₦50,000.</div></div>
         <div class="priceline">
           <span class="now" data-price>₦30,000</span>
           <span class="old live">₦50,000</span>
@@ -182,14 +201,6 @@
       </div>
     </div>
 
-    <div class="live">
-      <div class="tlabel">This ₦30,000 Price Expires In</div>
-      <div class="timer" data-timer>
-        <div><b data-m>15</b><span>Minutes</span></div>
-        <div><b data-s>00</b><span>Seconds</span></div>
-      </div>
-    </div>
-    <div class="gone tlabel" style="color:#FFC94D">Your ₦30,000 window has closed. The price is now ₦50,000.</div>
   </div>
 </section>
 
@@ -360,6 +371,8 @@
   var root = document.getElementById("dlp");
   var KEY = "didi_ad_setup_offer_end";
   var end = null;
+  /* Preview helper: add ?resettimer to the page URL to start a fresh 15 minutes */
+  try { if (/[?&]resettimer\b/.test(location.search)) localStorage.removeItem(KEY); } catch (e) {}
   try { end = parseInt(localStorage.getItem(KEY), 10) || null; } catch (e) {}
   if (!end) {
     end = Date.now() + OFFER_MINUTES * 60000;
@@ -402,6 +415,7 @@
       t.querySelector("[data-s]").textContent = pad(sec);
       t.classList.toggle("urgent", m < 3);
     });
+    root.querySelectorAll("[data-mmss]").forEach(function(el){ el.textContent = pad(m) + ":" + pad(sec); });
     root.querySelectorAll("[data-short]").forEach(function(el){ el.textContent = pad(m) + ":" + pad(sec) + " left"; });
     return true;
   }
