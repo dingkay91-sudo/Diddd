@@ -1,79 +1,41 @@
 # ₦30K Ad Setup: Recording Scripts
 
-**Built on the structure of your best video, with a clear offer at the end. No client or company results.**
+**Built on the structure of your best video, with a clear offer at the end.**
+
+## Results you've approved (personal results, not from the agency)
+
+| Result | How the scripts say it |
+|---|---|
+| ₦12M in 21 days (client, luxury bags and shoes) | "I worked with a client selling luxurious bags and shoes, and in 21 days we generated over ₦12 million." |
+| ₦1M in 9 days (yours) | "I made ₦1 million in 9 days from ads for my own business." |
+| ₦300K from a digital product (yours) | "I've made over ₦300,000 selling a digital product with ads." |
+| Hundreds of digital product sales (yours) | "Hundreds of people have bought my digital product." |
+
+> **Show proof on screen.** When you say a number, flash the screenshot for 1–2 seconds. If you don't have a screenshot for ₦1M in 9 days or ₦300K yet, take one before recording. Proof on screen is what made your original video believable.
 
 ## The structure (taken from your original)
 
-1. **Hook:** who you are and why you know this, said straight to camera
+1. **Hook = result:** a real number said in the first 5 seconds
 2. **"Let me tell you two things…"** (the open loop that kept people watching)
 3. **Lesson 1 and Lesson 2:** real teaching, honest, in your normal voice
 4. **NEW: the clear offer.** What you do, what it normally costs, what it costs now.
 5. **CTA:** "Comment SETUP" (keeps the comments coming) **and** "tap the link to chat with me on WhatsApp"
 
-> **When someone comments "SETUP":** reply with your WhatsApp link, or a pinned comment saying "Tap the link or message me on WhatsApp: 0707 279 8299". The comment shows they're interested, and WhatsApp is where the sale happens.
+> **When someone comments "SETUP":** reply with your WhatsApp link, or pin a comment saying "Tap the link or message me on WhatsApp: 0707 279 8299". The comment shows they're interested, and WhatsApp is where the sale happens.
 
 **Each script is about 70–90 seconds when spoken.** Short lines make them easier to read from a teleprompter. *Words in italics are on-screen text.*
 
 ---
 
-## Script 1: "Likes but no sales"
+## Script 1: "Selling expensive things" (closest to your original, so record this first)
 
-*2 REASONS YOUR ADS GET LIKES BUT NO SALES*
+*₦12M+ IN 21 DAYS 👜👠* (flash the dashboard screenshot)
 
-If you've ever run ads,
-and all you got was likes,
-a few "how much?" comments,
-and no money in your account…
-let me tell you two things that are probably happening.
-
-The very first thing
-is that you're boosting posts.
-Boosting is not the same as running ads.
-When you boost,
-Meta shows your post to people who like to **like** things.
-Not people who like to **buy** things.
-So you get engagement,
-but your bank alert stays quiet.
-
-The second thing
-is that you're guessing your audience.
-You picked interests because they "sound right."
-Fashion. Shopping. Lagos.
-That's not an audience.
-That's a guess.
-You need to know who actually buys what you sell,
-and build your audience around **them**.
-
-Now, this is exactly what I fix for business owners.
-
-*AD SETUP WITH DIDI*
-I research **three audiences** for your business.
-I set up your **full campaign** on Meta or TikTok, properly.
-And I **sharpen your offer**,
-so strangers actually have a reason to buy.
-
-*~~₦50,000~~ ₦30,000*
-Normally, I charge ₦50,000 for this.
-Right now, it's **₦30,000**.
-And if you've been boosting ₦5K a day,
-that's ₦35K in one week.
-So you're already spending more than this… on likes.
-
-If you want me to set up your ads,
-comment **"SETUP"**,
-or tap the link and chat with me on WhatsApp.
-I'm Didi, and I'll see you in my next video.
-
----
-
-## Script 2: "Selling expensive things"
-
-*SELLING ₦100K+ PRODUCTS WITH ADS? WATCH THIS*
-
-If you sell expensive products,
-bags, shoes, hair, furniture, anything high-ticket,
-let me tell you two things you need to know
-before you put money into ads.
+I worked with a client selling luxurious bags and shoes,
+and in 21 days,
+we generated over **₦12 million**.
+Let me tell you two things
+you need to know if you sell expensive products.
 
 The very first thing is,
 there's actually money.
@@ -110,18 +72,112 @@ If you're selling products worth ₦100K and above,
 
 Comment **"SETUP"** if you want in,
 or tap the link and send me a message on WhatsApp.
+I'm Didi, and I'll see you in my next video.
 
 ---
 
-## Script 3: "Before I spend one naira"
+## Script 2: "Likes but no sales"
 
-*2 THINGS I CHECK BEFORE I SPEND ₦1 ON ANY ADS*
+*₦1M IN 9 DAYS FROM ADS* (flash your screenshot)
 
-Before I spend **one naira**
-on any business's ads,
+I made **₦1 million in 9 days**
+from ads for my own business.
+So when I see business owners running ads,
+getting likes,
+a few "how much?" comments,
+and no money in their account…
+I know two things are happening.
+Let me tell you.
+
+The very first thing
+is that you're boosting posts.
+Boosting is not the same as running ads.
+When you boost,
+Meta shows your post to people who like to **like** things.
+Not people who like to **buy** things.
+So you get engagement,
+but your bank alert stays quiet.
+
+The second thing
+is that you're guessing your audience.
+You picked interests because they "sound right."
+Fashion. Shopping. Lagos.
+That's not an audience.
+That's a guess.
+You need to know who actually buys what you sell,
+and build your audience around **them**.
+
+*AD SETUP WITH DIDI*
+This is exactly what I fix for business owners.
+I research **three audiences** for your business.
+I set up your **full campaign** on Meta or TikTok, properly.
+And I **sharpen your offer**,
+so strangers actually have a reason to buy.
+
+*~~₦50,000~~ ₦30,000*
+Normally, I charge ₦50,000 for this.
+Right now, it's **₦30,000**.
+And if you've been boosting ₦5K a day,
+that's ₦35K in one week.
+So you're already spending more than this… on likes.
+
+Comment **"SETUP"**,
+or tap the link and chat with me on WhatsApp.
+
+---
+
+## Script 3: "Digital products" (aimed at people selling ebooks, courses and templates)
+
+*₦300K+ FROM ONE DIGITAL PRODUCT* (flash your screenshot)
+
+I've made over **₦300,000**
+selling a digital product with ads.
+Hundreds of people have bought it.
+So if you sell an ebook, a course, a template,
+anything digital,
+let me tell you two things that made the difference for me.
+
+The very first thing is,
+**sell the result, not the product**.
+Nobody wants "a 40-page ebook."
+They want what it gets them.
+More sales. More confidence. Less stress.
+Your ad should talk about **that**,
+not the number of pages or modules.
+
+The second thing is,
+**make it easy to buy**.
+One clear link.
+One clear price.
+No "send me a DM for details" back and forth.
+Every extra step loses you buyers.
+
+*AD SETUP WITH DIDI*
+If you want me to set this up for your product,
+I'll research **three audiences** who are likely to buy,
+set up your **full campaign** on Meta or TikTok,
+and **sharpen your offer**
+so people see why they need it today.
+
+*~~₦50,000~~ ₦30,000*
+It's normally ₦50,000.
+Right now, it's **₦30,000**.
+
+Comment **"SETUP"**,
+or tap the link and chat with me on WhatsApp.
+
+---
+
+## Script 4: "Before I spend one naira"
+
+*₦12M FOR A CLIENT · ₦1M IN 9 DAYS FOR ME*
+
+I've run ads that made **₦12 million in 21 days** for a client,
+and **₦1 million in 9 days** for my own business.
+And before I spend **one naira**
+on any ads,
 there are two things I check.
-And if they're not right,
-I don't launch. Let me tell you.
+Let me tell you.
 
 The very first thing is the **audience**.
 Who is actually buying this?
@@ -161,11 +217,12 @@ or tap the link and chat with me on WhatsApp before you pay.
 
 ---
 
-## Script 4: "Ember season" (use now, while it's December)
+## Script 5: "Ember season" (use now, while it's December)
 
-*WANT CHRISTMAS SALES FROM ADS? DO THIS NOW*
+*₦1M IN 9 DAYS 🎄 HERE'S HOW TO PREP FOR CHRISTMAS*
 
-If you're planning to make sales from ads this December,
+I made **₦1 million in 9 days** from my own ads.
+So if you want to make sales from ads this December,
 let me tell you two things,
 because most people get this wrong every year.
 
@@ -206,12 +263,15 @@ Let's get your ads ready for Christmas.
 
 ---
 
-## Script 5: "Be patient with your ads"
+## Script 6: "Be patient with your ads"
 
-*STOP TURNING OFF YOUR ADS AFTER 2 DAYS*
+*HUNDREDS OF SALES FROM ADS. HERE'S WHAT I LEARNED*
 
-Let me tell you two things
+Hundreds of people have bought my digital product
+through ads.
+And there are two things
 I wish every business owner knew about ads.
+Let me tell you.
 
 The very first one is,
 **be patient**.
@@ -252,11 +312,12 @@ or tap the link and let's talk on WhatsApp.
 
 ---
 
-## Recording tips for tomorrow
+## Recording tips for this morning
 
-- **Shoot all 5.** Each takes about 1–2 takes once you're warm. Start with **Script 1 or 3**: they have the broadest appeal.
+- **Record Scripts 1, 2 and 3 first.** Each one leads with a different result (₦12M client, ₦1M personal, ₦300K digital product) and speaks to a different buyer (high-ticket sellers, everyday businesses, digital product sellers). That makes them a clean test.
 - **Same setup as your best video:** you talking to camera, natural light, no music under your voice.
-- **The first line has no "hi guys."** Start mid-energy, as if you're continuing a conversation.
+- **The first line is the number. No "hi guys."**
 - **When you say the price,** slow down and pause for a second after "₦30,000." That moment is the offer.
 - **Put the ₦50K → ₦30K on screen** at the exact moment you say it.
 - **After posting:** pin a comment, "Comment SETUP or message me on WhatsApp: 0707 279 8299."
+- **Keep the claims honest:** say the numbers exactly as written. Don't round ₦300K up or add "guaranteed." Meta and TikTok are strict about income claims.
