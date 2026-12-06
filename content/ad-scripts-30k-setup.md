@@ -257,3 +257,54 @@ Ads bring the chats. These replies turn chats into payments. Reply fast; within 
 3. Keep the winner, kill the rest, and record more hooks for the winning body.
 4. Turn on **Script 7** as a retargeting ad once you have viewers.
 5. **Keep the urgency honest:** when you say the price goes back to ₦50,000, actually raise it when the offer ends.
+
+---
+
+# TikTok-safe version (after the "money-making opportunity" rejection)
+
+TikTok read the ad as a **money-making or job opportunity**, not a **marketing service for businesses**. The rejection named three rules. These are what most likely triggered it:
+
+| What TikTok flagged | What in the ad triggered it | Fix |
+|---|---|---|
+| Unclear or misleading description of the opportunity | Earnings claims (₦12M in 21 days, ₦1M in 9 days, ₦300K, hundreds of sales) and lines like "Give me ₦30,000…" and "Sell 10 copies and it's paid for" sound like "pay me and make money" | **No income numbers at all on TikTok.** Describe the service: what it is, who it's for, what's included, the price |
+| Misrepresenting qualification requirements | Not saying who it's for, so it reads as "anyone can do this" | Say clearly: **"for businesses that already sell a product or service"** |
+| Directing users off-platform | "Chat with me on WhatsApp", the phone number, "Comment SETUP" plus a pinned WhatsApp comment | **No WhatsApp or phone number** in the video, caption, on-screen text or comments. Use a TikTok **Instant Form** (lead generation) or **Learn More → website** |
+
+## TikTok script: "What You Get" (about 35s)
+
+*AD SETUP SERVICE FOR BUSINESS OWNERS*
+
+Business owners, if your ads are getting likes but not sales, this is for you.
+
+I'm Didi. I set up Meta and TikTok ad campaigns for businesses.
+
+Here's exactly what my Ad Setup service includes:
+three audiences researched for your business,
+your full campaign set up on TikTok or Meta,
+your offer refined so it's clearer to customers,
+and a video guide on creating better ads.
+
+*ONE-TIME SETUP FEE: ~~₦50,000~~ ₦30,000*
+It's a one-time setup fee of ₦30,000, down from ₦50,000.
+Your ad budget is separate and paid directly to the platform.
+
+This service is for businesses that already sell a product or service.
+Results depend on your product, price and budget.
+
+*TAP "LEARN MORE" FOR FULL DETAILS*
+Tap the button to see the full details.
+
+## TikTok caption
+
+Ad setup service for business owners: 3 researched audiences, full campaign setup on TikTok or Meta, and offer refinement. One-time fee ₦30,000 (was ₦50,000). Ad budget not included. For businesses already selling a product or service.
+
+**CTA button:** Learn More (website) or Sign Up (Instant Form)
+
+## TikTok settings checklist
+
+- [ ] Destination: **Instant Form** (name, phone number, "What do you sell?"). This keeps everything on TikTok, and you message leads on WhatsApp afterwards. Or a **website** page with no income claims.
+- [ ] Industry in Ads Manager: **Business Services → Marketing / Advertising**
+- [ ] No WhatsApp, phone number, earnings or "make money" wording anywhere: video, caption, on-screen text, pinned comment
+- [ ] Use a new video file or edit the ad, then resubmit. If it's rejected again, appeal and state that it's a B2B marketing service, not a job or income opportunity.
+
+> **Keep the WhatsApp versions (Scripts 1–7) for Meta.** Meta has a built-in "Click to WhatsApp" ad type, so sending people to WhatsApp is allowed there. Avoid big income claims on Meta too, but the WhatsApp CTA is fine.
