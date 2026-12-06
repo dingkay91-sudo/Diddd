@@ -19,4 +19,18 @@ fonts = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     '<title>Ad Setup with Didi</title>\n' + fonts + '</head>\n<body style="margin:0">\n' + body + '\n</body>\n</html>\n',
     encoding="utf-8")
+
+# ---- TikTok version: no earnings claims, no timer, booking form ----
+main = (here / "src/page.template.html").read_text(encoding="utf-8")
+style = main[main.index("<style>"):main.index("</style>") + len("</style>")]
+tk = (here / "src/page-tiktok.template.html").read_text(encoding="utf-8").replace("__STYLE__", style)
+tk = tk.replace("__IMG3__", "data:image/jpeg;base64," + base64.b64encode((here / "src/images/didi.jpg").read_bytes()).decode())
+(here / "ELEMENTOR-TIKTOK-PASTE-THIS.html").write_text(
+    fonts + '<style>.dlp{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);width:100vw;max-width:100vw}</style>\n' + tk,
+    encoding="utf-8")
+(here / "ad-setup-tiktok.html").write_text(
+    '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    '<title>Ad Setup with Didi</title>\n' + fonts + '</head>\n<body style="margin:0">\n' + tk + '\n</body>\n</html>\n',
+    encoding="utf-8")
 print("built")
