@@ -2,7 +2,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import { getUserOrNull } from "@/lib/supabase/server";
-import { FALLBACK, MODEL, aiErrorMessage, getAnthropic, isAiConfigured } from "@/lib/ai/client";
+import { AI_NOT_CONFIGURED, FALLBACK, MODEL, aiErrorMessage, aiProvider, getAnthropic, isAiConfigured } from "@/lib/ai/client";
+import { GeminiError, geminiParse } from "@/lib/ai/gemini";
 import { SCREENSHOT_SYSTEM } from "@/lib/ai/prompts";
 import { ImageInput } from "@/lib/ai/images";
 import { METRIC_KEYS } from "@/lib/types";
@@ -28,12 +29,20 @@ const Extraction = z.object({
 export async function POST(req: Request) {
   const ctx = await getUserOrNull();
   if (!ctx) return Response.json({ error: "Unauthorized" }, { status: 401 });
-  if (!isAiConfigured()) return Response.json({ error: "AI is not configured (ANTHROPIC_API_KEY missing)." }, { status: 503 });
+  if (!isAiConfigured()) return Response.json({ error: AI_NOT_CONFIGURED }, { status: 503 });
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Invalid image upload." }, { status: 400 });
   const { image, campaignName, platform } = parsed.data;
 
+  const prompt = `Extract the visible performance metrics.${campaignName ? ` The campaign is "${campaignName}".` : ""}${platform ? ` Platform: ${platform}.` : ""} Use null for anything not clearly visible.`;
+  const valid = (d: string | null) => (d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null);
+
   try {
+    if (aiProvider() === "gemini") {
+      const out = await geminiParse({ system: SCREENSHOT_SYSTEM, text: prompt, images: [image], schema: Extraction, name: "metrics_extraction" });
+      if (!out) return Response.json({ error: "Could not read metrics from this image. Enter them manually." }, { status: 422 });
+      return Response.json({ ...out, period_start: valid(out.period_start), period_end: valid(out.period_end) });
+    }
     const res = await getAnthropic().beta.messages.parse({
       model: MODEL,
       max_tokens: 8000,
@@ -44,10 +53,7 @@ export async function POST(req: Request) {
           role: "user",
           content: [
             { type: "image", source: { type: "base64", media_type: image.media_type, data: image.data } },
-            {
-              type: "text",
-              text: `Extract the visible performance metrics.${campaignName ? ` The campaign is "${campaignName}".` : ""}${platform ? ` Platform: ${platform}.` : ""} Use null for anything not clearly visible.`,
-            },
+            { type: "text", text: prompt },
           ],
         },
       ],
@@ -56,11 +62,10 @@ export async function POST(req: Request) {
     if (res.stop_reason === "refusal") return Response.json({ error: "The image could not be analysed." }, { status: 422 });
     const out = res.parsed_output;
     if (!out) return Response.json({ error: "Could not read metrics from this image. Enter them manually." }, { status: 422 });
-    const valid = (d: string | null) => (d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null);
     return Response.json({ ...out, period_start: valid(out.period_start), period_end: valid(out.period_end) });
   } catch (e) {
     console.error("[screenshot]", e);
-    const status = e instanceof Anthropic.APIError ? 502 : 500;
+    const status = e instanceof Anthropic.APIError || e instanceof GeminiError ? 502 : 500;
     return Response.json({ error: aiErrorMessage(e) }, { status });
   }
 }

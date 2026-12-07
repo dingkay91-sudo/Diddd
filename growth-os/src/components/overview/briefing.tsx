@@ -54,7 +54,7 @@ export function BriefingCard({ briefing, generatedAt, aiConfigured }: { briefing
         )}
       </CardHeader>
       <CardContent className="space-y-5">
-        {!aiConfigured && <p className="text-sm text-muted-foreground">Set ANTHROPIC_API_KEY on the server to enable AI briefings. The rule-based action list below works without it.</p>}
+        {!aiConfigured && <p className="text-sm text-muted-foreground">Set GEMINI_API_KEY (free) or ANTHROPIC_API_KEY on the server to enable AI briefings. The rule-based action list below works without it.</p>}
         {error && <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
         {aiConfigured && !briefing && !loading && <p className="text-sm text-muted-foreground">No briefing yet today. Generate one to get a prioritised view of your clients.</p>}
         {loading && !briefing && <div className="h-24 animate-pulse rounded-lg bg-muted" />}

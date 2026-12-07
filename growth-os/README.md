@@ -48,7 +48,10 @@ Copy `.env.example` to `.env.local` and fill it in:
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API | Public |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Same page (anon / publishable key) | Public. RLS protects all data. |
-| `ANTHROPIC_API_KEY` | console.anthropic.com | **Server only.** Never prefix it with `NEXT_PUBLIC_`. |
+| `GEMINI_API_KEY` | aistudio.google.com/apikey (free tier) | **Server only.** Used when no Anthropic key is set. On the free tier Google may use prompts to improve its products. |
+| `ANTHROPIC_API_KEY` | console.anthropic.com (paid) | **Server only.** Never prefix it with `NEXT_PUBLIC_`. Takes priority over Gemini when set. |
+| `AI_PROVIDER` | optional, `anthropic` or `gemini` | Forces one provider when both keys are set. |
+| `GEMINI_MODEL` | optional | Defaults to `gemini-3.8-flash`. |
 | `ALLOWED_EMAILS` | Your email(s), comma-separated | Anyone else is refused, even with a valid Supabase session. |
 | `ANTHROPIC_MODEL` | optional | Defaults to `claude-opus-5-5`. |
 | `APP_TIMEZONE` | optional, e.g. `Europe/London` | Sets what counts as "today", overdue tasks and the daily briefing. |

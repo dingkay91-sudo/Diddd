@@ -165,7 +165,7 @@ export function Chat({
               Reads your clients, campaigns, performance history and journal before answering. It never changes live campaigns, and anything it wants to save waits for your approval.
             </p>
             {!aiConfigured && (
-              <p className="mt-4 rounded-md bg-warning/10 px-3 py-2 text-sm text-warning">ANTHROPIC_API_KEY is not set on the server — the assistant is unavailable until it is.</p>
+              <p className="mt-4 rounded-md bg-warning/10 px-3 py-2 text-sm text-warning">No AI key is set on the server (GEMINI_API_KEY or ANTHROPIC_API_KEY). The assistant is unavailable until one is.</p>
             )}
             <div className="mt-6 grid w-full gap-2 sm:grid-cols-2">
               {(clientId ? CLIENT_SUGGESTIONS : SUGGESTIONS).map((s) => (
