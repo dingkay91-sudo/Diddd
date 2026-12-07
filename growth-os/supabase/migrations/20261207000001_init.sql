@@ -377,7 +377,7 @@ create table public.ai_proposals (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   conversation_id uuid,
-  kind text not null check (kind in ('create_task','journal_entry','recommendation','update_client','create_objective','log_communication','update_recommendation_status')),
+  kind text not null check (kind in ('create_task','journal_entry','journal_result','recommendation','update_client','create_objective','log_communication','update_recommendation_status')),
   summary text not null,
   payload jsonb not null,
   status text not null default 'pending' check (status in ('pending','approved','rejected','failed')),

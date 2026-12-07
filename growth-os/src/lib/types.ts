@@ -232,7 +232,7 @@ export interface ChatMessage {
 }
 
 export type ProposalKind =
-  | "create_task" | "journal_entry" | "recommendation" | "update_client"
+  | "create_task" | "journal_entry" | "journal_result" | "recommendation" | "update_client"
   | "create_objective" | "log_communication" | "update_recommendation_status";
 
 export interface AiProposal {
