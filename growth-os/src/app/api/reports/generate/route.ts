@@ -2,7 +2,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import { getUserOrNull } from "@/lib/supabase/server";
-import { FALLBACK, MODEL, aiErrorMessage, getAnthropic, isAiConfigured } from "@/lib/ai/client";
+import { AI_NOT_CONFIGURED, FALLBACK, MODEL, aiErrorMessage, aiProvider, getAnthropic, isAiConfigured } from "@/lib/ai/client";
+import { GeminiError, geminiParse } from "@/lib/ai/gemini";
 import { REPORT_SYSTEM } from "@/lib/ai/prompts";
 import { summarizeMetrics } from "@/lib/ai/context";
 import { getClientBundle } from "@/lib/data";
@@ -33,7 +34,7 @@ const Sections = z.object({
 export async function POST(req: Request) {
   const ctx = await getUserOrNull();
   if (!ctx) return Response.json({ error: "Unauthorized" }, { status: 401 });
-  if (!isAiConfigured()) return Response.json({ error: "AI is not configured (ANTHROPIC_API_KEY missing)." }, { status: 503 });
+  if (!isAiConfigured()) return Response.json({ error: AI_NOT_CONFIGURED }, { status: 503 });
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: z.prettifyError(parsed.error) }, { status: 400 });
   const { clientId, report_type, period_start: from, period_end: to } = parsed.data;
@@ -75,20 +76,22 @@ export async function POST(req: Request) {
       communications: b.comms.filter((m) => inPeriod(m.comm_date)).map((m) => ({ date: m.comm_date, type: m.comm_type, summary: m.summary })),
     };
 
-    const res = await getAnthropic().beta.messages.parse({
-      model: MODEL,
-      max_tokens: 16000,
-      system: REPORT_SYSTEM,
-      output_config: { effort: "high", format: betaZodOutputFormat(Sections) },
-      messages: [
-        {
-          role: "user",
-          content: `Write the ${report_type} report sections for ${c.client_name}, period ${from} to ${to}. A key-metrics table is generated separately from the logs and inserted automatically — refer to its numbers but do not re-tabulate everything. Here it is for reference:\n\n${keyMetrics}\n\nWorkspace data:\n${JSON.stringify(data)}`,
-        },
-      ],
-      ...FALLBACK,
-    });
-    if (res.stop_reason === "refusal" || !res.parsed_output) return Response.json({ error: "Report could not be generated. Try again." }, { status: 502 });
+    const prompt = `Write the ${report_type} report sections for ${c.client_name}, period ${from} to ${to}. A key-metrics table is generated separately from the logs and inserted automatically — refer to its numbers but do not re-tabulate everything. Here it is for reference:\n\n${keyMetrics}\n\nWorkspace data:\n${JSON.stringify(data)}`;
+    let sections;
+    if (aiProvider() === "gemini") {
+      sections = await geminiParse({ system: REPORT_SYSTEM, text: prompt, schema: Sections, name: "report_sections" });
+    } else {
+      const res = await getAnthropic().beta.messages.parse({
+        model: MODEL,
+        max_tokens: 16000,
+        system: REPORT_SYSTEM,
+        output_config: { effort: "high", format: betaZodOutputFormat(Sections) },
+        messages: [{ role: "user", content: prompt }],
+        ...FALLBACK,
+      });
+      sections = res.stop_reason === "refusal" ? null : res.parsed_output;
+    }
+    if (!sections) return Response.json({ error: "Report could not be generated. Try again." }, { status: 502 });
 
     const typeLabel = report_type === "weekly" ? "Weekly report" : report_type === "monthly" ? "Monthly report" : "Performance report";
     const { data: row, error } = await sb
@@ -99,7 +102,7 @@ export async function POST(req: Request) {
         period_start: from,
         period_end: to,
         title: `${typeLabel} · ${c.client_name} · ${formatDate(from, { day: "numeric", month: "short" })} – ${formatDate(to)}`,
-        sections: { ...res.parsed_output, key_metrics: keyMetrics },
+        sections: { ...sections, key_metrics: keyMetrics },
         generated_by_ai: true,
       })
       .select("id")
@@ -108,6 +111,6 @@ export async function POST(req: Request) {
     return Response.json({ id: row.id });
   } catch (e) {
     console.error("[report]", e);
-    return Response.json({ error: aiErrorMessage(e) }, { status: e instanceof Anthropic.APIError ? 502 : 500 });
+    return Response.json({ error: aiErrorMessage(e) }, { status: e instanceof Anthropic.APIError || e instanceof GeminiError ? 502 : 500 });
   }
 }

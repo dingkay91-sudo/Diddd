@@ -1,7 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { getUserOrNull } from "@/lib/supabase/server";
-import { FALLBACK, MODEL, aiErrorMessage, getAnthropic, isAiConfigured } from "@/lib/ai/client";
+import { AI_NOT_CONFIGURED, FALLBACK, MODEL, aiErrorMessage, aiProvider, getAnthropic, isAiConfigured } from "@/lib/ai/client";
+import { GeminiError, geminiParse } from "@/lib/ai/gemini";
 import { BRIEFING_SYSTEM } from "@/lib/ai/prompts";
 import { BriefingSchema } from "@/lib/ai/briefing";
 import { portfolioSnapshot } from "@/lib/ai/context";
@@ -15,7 +16,7 @@ export const maxDuration = 300;
 export async function POST() {
   const ctx = await getUserOrNull();
   if (!ctx) return Response.json({ error: "Unauthorized" }, { status: 401 });
-  if (!isAiConfigured()) return Response.json({ error: "AI is not configured (ANTHROPIC_API_KEY missing)." }, { status: 503 });
+  if (!isAiConfigured()) return Response.json({ error: AI_NOT_CONFIGURED }, { status: 503 });
   const sb = ctx.supabase;
   const today = todayISO();
 
@@ -35,24 +36,31 @@ export async function POST() {
       open_recommendations: (recs.data ?? []).map((r) => ({ ...r, client: names.get(r.client_id), client_id: undefined })),
     };
 
-    const res = await getAnthropic().beta.messages.parse({
-      model: MODEL,
-      max_tokens: 16000,
-      system: BRIEFING_SYSTEM,
-      output_config: { effort: "high", format: betaZodOutputFormat(BriefingSchema) },
-      messages: [{ role: "user", content: `Today is ${today}. Write today's briefing from this workspace data:\n\n${JSON.stringify(data)}` }],
-      ...FALLBACK,
-    });
-    if (res.stop_reason === "refusal" || !res.parsed_output) {
+    const prompt = `Today is ${today}. Write today's briefing from this workspace data:\n\n${JSON.stringify(data)}`;
+    let briefing;
+    if (aiProvider() === "gemini") {
+      briefing = await geminiParse({ system: BRIEFING_SYSTEM, text: prompt, schema: BriefingSchema, name: "daily_briefing" });
+    } else {
+      const res = await getAnthropic().beta.messages.parse({
+        model: MODEL,
+        max_tokens: 16000,
+        system: BRIEFING_SYSTEM,
+        output_config: { effort: "high", format: betaZodOutputFormat(BriefingSchema) },
+        messages: [{ role: "user", content: prompt }],
+        ...FALLBACK,
+      });
+      briefing = res.stop_reason === "refusal" ? null : res.parsed_output;
+    }
+    if (!briefing) {
       return Response.json({ error: "The briefing could not be generated. Try again." }, { status: 502 });
     }
     const { error } = await sb
       .from("daily_briefings")
-      .upsert({ user_id: ctx.userId, briefing_date: today, content: res.parsed_output, created_at: new Date().toISOString() }, { onConflict: "user_id,briefing_date" });
+      .upsert({ user_id: ctx.userId, briefing_date: today, content: briefing, created_at: new Date().toISOString() }, { onConflict: "user_id,briefing_date" });
     if (error) return Response.json({ error: error.message }, { status: 500 });
     return Response.json({ ok: true });
   } catch (e) {
     console.error("[briefing]", e);
-    return Response.json({ error: aiErrorMessage(e) }, { status: e instanceof Anthropic.APIError ? 502 : 500 });
+    return Response.json({ error: aiErrorMessage(e) }, { status: e instanceof Anthropic.APIError || e instanceof GeminiError ? 502 : 500 });
   }
 }

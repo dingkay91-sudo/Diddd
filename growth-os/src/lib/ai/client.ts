@@ -1,5 +1,6 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import { GeminiError, geminiErrorMessage } from "./gemini";
 
 export const MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
 
@@ -12,26 +13,44 @@ export const FALLBACK = {
   fallbacks: "default" as const,
 };
 
-export function isAiConfigured() {
-  return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+export type AiProvider = "anthropic" | "gemini";
+
+/**
+ * Which AI service to use. AI_PROVIDER ("anthropic" or "gemini") forces one;
+ * otherwise Anthropic is used when its key is set, else Gemini.
+ */
+export function aiProvider(): AiProvider | null {
+  const hasAnthropic = Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+  const hasGemini = Boolean(process.env.GEMINI_API_KEY);
+  const pref = process.env.AI_PROVIDER?.trim().toLowerCase();
+  if (pref === "gemini") return hasGemini ? "gemini" : null;
+  if (pref === "anthropic") return hasAnthropic ? "anthropic" : null;
+  return hasAnthropic ? "anthropic" : hasGemini ? "gemini" : null;
 }
+
+export function isAiConfigured() {
+  return aiProvider() !== null;
+}
+
+export const AI_NOT_CONFIGURED = "The AI assistant is not configured. Set GEMINI_API_KEY (free) or ANTHROPIC_API_KEY on the server.";
 
 let client: Anthropic | null = null;
 export function getAnthropic() {
-  if (!isAiConfigured()) throw new AiNotConfiguredError();
+  if (aiProvider() !== "anthropic") throw new AiNotConfiguredError();
   client ??= new Anthropic({ maxRetries: 2 });
   return client;
 }
 
 export class AiNotConfiguredError extends Error {
   constructor() {
-    super("The AI assistant is not configured. Set ANTHROPIC_API_KEY on the server.");
+    super(AI_NOT_CONFIGURED);
   }
 }
 
 /** Human-readable message for API failures (never leaks the key). */
 export function aiErrorMessage(err: unknown): string {
   if (err instanceof AiNotConfiguredError) return err.message;
+  if (err instanceof GeminiError) return geminiErrorMessage(err);
   if (err instanceof Anthropic.AuthenticationError) return "The Anthropic API key is invalid. Check ANTHROPIC_API_KEY.";
   if (err instanceof Anthropic.PermissionDeniedError) return "The Anthropic API key does not have access to this model.";
   if (err instanceof Anthropic.RateLimitError) return "Rate limited by the Anthropic API — wait a moment and try again.";

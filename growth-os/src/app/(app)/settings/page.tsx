@@ -2,7 +2,8 @@ import { CheckCircle2, Download, LogOut, ShieldCheck, XCircle } from "lucide-rea
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { MODEL, isAiConfigured } from "@/lib/ai/client";
+import { MODEL, aiProvider, isAiConfigured } from "@/lib/ai/client";
+import { GEMINI_MODEL } from "@/lib/ai/gemini";
 import { requireUser } from "@/lib/supabase/server";
 
 export const metadata = { title: "Settings" };
@@ -27,6 +28,8 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 export default async function SettingsPage() {
   const { email } = await requireUser();
   const ai = isAiConfigured();
+  const provider = aiProvider();
+  const model = provider === "gemini" ? GEMINI_MODEL : MODEL;
   const allowList = Boolean(process.env.ALLOWED_EMAILS?.trim());
   return (
     <>
@@ -50,8 +53,8 @@ export default async function SettingsPage() {
             <CardDescription>The API key lives only on the server. The browser never receives it.</CardDescription>
           </CardHeader>
           <CardContent>
-            <Row label="Anthropic API key"><Status ok={ai} yes="Configured" no="Missing — set ANTHROPIC_API_KEY" /></Row>
-            <Row label="Model"><code className="rounded bg-muted px-1.5 py-0.5 text-xs">{MODEL}</code></Row>
+            <Row label="AI service"><Status ok={ai} yes={provider === "gemini" ? "Google Gemini" : "Anthropic Claude"} no="Missing — set GEMINI_API_KEY or ANTHROPIC_API_KEY" /></Row>
+            <Row label="Model"><code className="rounded bg-muted px-1.5 py-0.5 text-xs">{ai ? model : "—"}</code></Row>
             <Row label="Write access">AI proposes changes; nothing is saved until you approve it</Row>
             <Row label="Ad platforms">No connection — the app never edits, pauses or changes live campaigns</Row>
           </CardContent>

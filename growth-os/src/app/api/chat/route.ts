@@ -1,7 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { getUserOrNull } from "@/lib/supabase/server";
-import { FALLBACK, MODEL, aiErrorMessage, getAnthropic, isAiConfigured } from "@/lib/ai/client";
+import { AI_NOT_CONFIGURED, FALLBACK, MODEL, aiErrorMessage, aiProvider, getAnthropic, isAiConfigured } from "@/lib/ai/client";
+import { type GeminiMessage, geminiTurn, toGeminiTools, userContent } from "@/lib/ai/gemini";
 import { ASSISTANT_SYSTEM } from "@/lib/ai/prompts";
 import { TOOLS, TOOL_LABELS, executeTool } from "@/lib/ai/tools";
 import { ImageInput } from "@/lib/ai/images";
@@ -26,7 +27,7 @@ const HISTORY_LIMIT = 40;
 export async function POST(req: Request) {
   const ctx = await getUserOrNull();
   if (!ctx) return Response.json({ error: "Unauthorized" }, { status: 401 });
-  if (!isAiConfigured()) return Response.json({ error: "The AI assistant is not configured. Set ANTHROPIC_API_KEY on the server." }, { status: 503 });
+  if (!isAiConfigured()) return Response.json({ error: AI_NOT_CONFIGURED }, { status: 503 });
 
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: z.prettifyError(parsed.error) }, { status: 400 });
@@ -59,11 +60,12 @@ export async function POST(req: Request) {
   const imageNote = body.images?.length ? `\n\n[${body.images.length} image${body.images.length > 1 ? "s" : ""} attached]` : "";
   await sb.from("chat_messages").insert({ conversation_id: conversationId, role: "user", content: body.message + imageNote });
 
-  const messages: Anthropic.Beta.BetaMessageParam[] = (history ?? [])
+  const priorTurns = (history ?? [])
     .reverse()
     .filter((m) => m.content.trim().length > 0)
     .map((m) => ({ role: m.role as "user" | "assistant", content: m.content }));
-  while (messages.length && messages[0].role !== "user") messages.shift();
+  while (priorTurns.length && priorTurns[0].role !== "user") priorTurns.shift();
+  const messages: Anthropic.Beta.BetaMessageParam[] = [...priorTurns];
   messages.push({
     role: "user",
     content: [
@@ -100,7 +102,7 @@ export async function POST(req: Request) {
     { type: "text", text: dynamicContext },
   ];
 
-  const anthropic = getAnthropic();
+  const provider = aiProvider();
   const encoder = new TextEncoder();
   const toolCtx = { ...ctx, today, conversationId: conversationId! };
 
@@ -112,6 +114,47 @@ export async function POST(req: Request) {
       send({ type: "conversation", id: conversationId! });
 
       try {
+        if (provider === "gemini") {
+          // ---- Gemini: same tools, non-streaming turns -----------------------
+          const gMessages: GeminiMessage[] = [
+            { role: "system", content: `${ASSISTANT_SYSTEM}\n\n${dynamicContext}` },
+            ...priorTurns,
+            { role: "user", content: userContent(body.message, body.images) },
+          ];
+          const gTools = toGeminiTools(TOOLS);
+          for (let i = 0; i < MAX_ITERATIONS; i++) {
+            const choice = await geminiTurn(gMessages, gTools, req.signal);
+            const msg = choice.message;
+            const text = typeof msg.content === "string" ? msg.content : "";
+            if (text.trim()) {
+              const delta = assistantText && !assistantText.endsWith("\n") ? `\n\n${text}` : text;
+              assistantText += delta;
+              send({ type: "text", delta });
+            }
+            const calls = msg.tool_calls ?? [];
+            if (calls.length === 0) {
+              if (choice.finish_reason === "length") send({ type: "error", message: "The response was cut off. Try a narrower question." });
+              break;
+            }
+            gMessages.push(msg);
+            for (const call of calls) {
+              const label = TOOL_LABELS[call.function.name] ?? call.function.name;
+              send({ type: "tool", name: call.function.name, label });
+              activity.push({ name: call.function.name, label });
+              let input: unknown = {};
+              try {
+                input = call.function.arguments ? JSON.parse(call.function.arguments) : {};
+              } catch {
+                input = {};
+              }
+              const out = await executeTool(call.function.name, input, toolCtx);
+              if (out.proposal) send({ type: "proposal", proposal: out.proposal });
+              gMessages.push({ role: "tool", tool_call_id: call.id, content: out.isError ? `Error: ${out.content}` : out.content });
+            }
+            if (i === MAX_ITERATIONS - 1) send({ type: "error", message: "Stopped after many steps. Ask a follow-up to continue." });
+          }
+        } else {
+        const anthropic = getAnthropic();
         let retries = 0;
         for (let i = 0; i < MAX_ITERATIONS; i++) {
           let separated = assistantText.length === 0;
@@ -180,6 +223,7 @@ export async function POST(req: Request) {
           );
           messages.push({ role: "user", content: results });
           if (i === MAX_ITERATIONS - 1) send({ type: "error", message: "Stopped after many steps. Ask a follow-up to continue." });
+        }
         }
       } catch (e) {
         if (!req.signal.aborted) {
